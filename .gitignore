@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+recordings/
+drives/
+game_save_backups/
+old_versions/
+scenery_*.json
+lanes.json
+citymap.json
+*.bin
+*.jsonl
+*.csv
+*.log
+*.err
+*.flag
