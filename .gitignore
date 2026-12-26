@@ -13,3 +13,7 @@ citymap.json
 *.log
 *.err
 *.flag
+backup/
+cars.json
+wheel_feel.json
+lane_spots.bin

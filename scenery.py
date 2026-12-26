@@ -30,8 +30,24 @@ import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROADS = os.path.join(HERE, "scenery_roads.json")
-PAK = (r"C:\Program Files\Epic Games\TaxiLifeACityDrivingSimulator\TaxiLife\Content\Paks"
-       r"\pakchunk0-WindowsNoEditor.pak")
+def game_dir():
+    """Where Taxi Life is installed: TAXILIFE_DIR if set, else what the Epic launcher says, else the usual place."""
+    if os.environ.get("TAXILIFE_DIR"):
+        return os.environ["TAXILIFE_DIR"]
+    manifests = os.path.join(os.environ.get("PROGRAMDATA", r"C:\ProgramData"), "Epic", "EpicGamesLauncher", "Data", "Manifests")
+    try:
+        for name in os.listdir(manifests):
+            if name.endswith(".item"):
+                with open(os.path.join(manifests, name), encoding="utf8") as fh:
+                    d = json.load(fh)
+                if "Taxi Life" in d.get("DisplayName", ""):
+                    return d["InstallLocation"]
+    except (OSError, ValueError, KeyError):
+        pass
+    return r"C:\Program Files\Epic Games\TaxiLifeACityDrivingSimulator"
+
+
+PAK = os.path.join(game_dir(), "TaxiLife", "Content", "Paks", "pakchunk0-WindowsNoEditor.pak")
 
 CAR_CHANNEL = 15                    # the player car's collision object type
 LOW, HIGH = 0.12, 1.8               # m above local ground

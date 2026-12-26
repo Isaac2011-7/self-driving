@@ -1,14 +1,56 @@
 # Self-driving for Taxi Life
 
-A Python program that drives **Taxi Life: A City Driving Simulator** by turning a real Logitech G920 wheel.
+Makes **Taxi Life: A City Driving Simulator** drive itself, turning your real **Logitech G920** wheel. No game mod and no AI while driving: just Python.
 
-All the details are in [SELF-DRIVING-T3-CODE.md](SELF-DRIVING-T3-CODE.md).
+![Driving itself in traffic](docs/images/driving-itself.jpg)
 
-## Run it
+| With a passenger | Past roadworks |
+|---|---|
+| ![](docs/images/traffic-with-passenger.jpg) | ![](docs/images/roadworks.jpg) |
 
-- Needs Windows, Python 3.12, the game and the wheel. Standard library only.
-- Double-click `Start Self-Drive.bat`. F8 turns driving on and off. The brake pedal always stops it.
+## What you need
 
-## Not included
+| | |
+|---|---|
+| Windows PC | Windows 10 or 11 |
+| Game | Taxi Life, **Epic Games** version 1.18 (build 30464) |
+| Wheel | Logitech G920, with Logitech G HUB |
+| Python | 3.12 or newer from [python.org](https://www.python.org/downloads/). Tick **Add python.exe to PATH** |
 
-Map data taken from the game, game saves, recordings and drive logs stay on the PC, so the program will not run from this copy alone.
+## Set it up (once)
+
+1. Press **Code** > **Download ZIP** on this page and unzip it.
+2. Double-click **`1 - SETUP.bat`**. It says what is missing, and reads the city map out of your copy of the game.
+
+## Drive
+
+1. Start the game and get in the car, engine running, on a road.
+2. Double-click **`2 - DRIVE.bat`**. A button appears at the top of the screen.
+
+   ![The Self-Drive button with its three modes](docs/images/button.png)
+
+3. Pick a mode, click the game, press **F8**.
+
+| Mode | What it does |
+|---|---|
+| CHILL | Calm, obeys everything |
+| MAD MAX | Quick, overtakes, behaves near police |
+| ULTIMATE | No rules when empty, careful with a passenger |
+
+**To stop: press the brake.** F8 or the button also work.
+
+It gets better as it drives, because it remembers the streets it has seen.
+
+## Start over
+
+**`3 - START OVER.bat`** makes it forget everything it learned on this PC (kept in `backup/`, not deleted).
+
+## Good to know
+
+- It is not perfect. It still bumps into things sometimes. Keep your foot near the brake.
+- After a game update it may stop working until the addresses in `finder.py` are updated.
+- Single player only. It reads the game's memory and presses Q, E and V.
+
+Giving this to an AI assistant? Tell it: **"Read AGENTS.md and set this up."**
+
+Details for changing the code: [SELF-DRIVING-T3-CODE.md](SELF-DRIVING-T3-CODE.md).
