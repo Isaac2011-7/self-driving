@@ -26,7 +26,7 @@ def main():
     ok = say(os.name == "nt", "Windows", "this only works on Windows")
     ok &= say(sys.version_info >= (3, 12), "Python " + sys.version.split()[0], "install Python 3.12 or newer from python.org")
     game = say(os.path.isfile(scenery.PAK), "Taxi Life found: " + scenery.game_dir(),
-               "Taxi Life (Epic Games). Installed somewhere else? Set TAXILIFE_DIR to its folder")
+               "Taxi Life (Epic Games or Steam). Installed somewhere else? Set TAXILIFE_DIR to its folder")
     ok &= game
     if game:
         build = shell("Get-ChildItem $env:ProgramData\\Epic\\EpicGamesLauncher\\Data\\Manifests\\*.item | "

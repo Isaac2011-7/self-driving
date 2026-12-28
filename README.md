@@ -13,7 +13,7 @@ Makes **Taxi Life: A City Driving Simulator** drive itself, turning your real **
 | | |
 |---|---|
 | Windows PC | Windows 10 or 11 |
-| Game | Taxi Life, **Epic Games** version 1.18 (build 30464) |
+| Game | Taxi Life on **Epic Games** (version 1.18, build 30464) or **Steam**. Steam is new and not tested yet, see below |
 | Wheel | Logitech G920, with Logitech G HUB |
 | Python | 3.12 or newer from [python.org](https://www.python.org/downloads/). Tick **Add python.exe to PATH** |
 
@@ -49,6 +49,7 @@ It gets better as it drives, because it remembers the streets it has seen.
 
 - It is not perfect. It still bumps into things sometimes. Keep your foot near the brake.
 - After a game update it may stop working until the addresses in `finder.py` are updated.
+- **Steam:** setup now finds the game in your Steam library. Driving on Steam has not been tested yet: the memory addresses in `finder.py` come from the Epic copy and may be different on Steam. Start the game, get in the car and run `python finder.py`: if it prints `player ...` with a car, it works. If not, please open an issue with what it printed. Also turn **Steam Input** off for Taxi Life (Steam > Taxi Life > Properties > Controller) so Steam does not take the wheel.
 - Single player only. It reads the game's memory and presses Q, E and V.
 
 Giving this to an AI assistant? Tell it: **"Read AGENTS.md and set this up."**
