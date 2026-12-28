@@ -8,6 +8,16 @@ Makes **Taxi Life: A City Driving Simulator** drive itself, turning your real **
 |---|---|
 | ![](docs/images/traffic-with-passenger.jpg) | ![](docs/images/roadworks.jpg) |
 
+## Watch it drive
+
+Click a preview for the full video.
+
+| City traffic at night | Ride with a drop-off | ULTIMATE, no passenger |
+|---|---|---|
+| [![City traffic at night](docs/videos/city-traffic.gif)](docs/videos/city-traffic.mp4) | [![Ride with a drop-off](docs/videos/ride-and-drop-off.gif)](docs/videos/ride-and-drop-off.mp4) | [![ULTIMATE, no passenger](docs/videos/ultimate.gif)](docs/videos/ultimate.mp4) |
+
+Real drives, shown at double speed. They look a bit choppy because they are made from about 4 pictures a second, and there is no sound.
+
 ## What you need
 
 | | |
