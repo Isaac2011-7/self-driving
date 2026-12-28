@@ -44,7 +44,41 @@ def game_dir():
                     return d["InstallLocation"]
     except (OSError, ValueError, KeyError):
         pass
-    return r"C:\Program Files\Epic Games\TaxiLifeACityDrivingSimulator"
+    return steam_dir() or r"C:\Program Files\Epic Games\TaxiLifeACityDrivingSimulator"
+
+
+STEAM_APP = "1351240"           # Taxi Life: A City Driving Simulator on Steam
+
+
+def steam_dir():
+    """Taxi Life's folder in a Steam library, or None. Only the folder is looked up; see finder.py for the build."""
+    roots = []
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam") as key:
+            roots.append(winreg.QueryValueEx(key, "SteamPath")[0])
+    except (OSError, ImportError):
+        pass
+    roots.append(os.path.join(os.environ.get("PROGRAMFILES(X86)", r"C:\Program Files (x86)"), "Steam"))
+    libraries = []
+    for root in roots:
+        libraries.append(root)
+        try:
+            with open(os.path.join(root, "steamapps", "libraryfolders.vdf"), encoding="utf8", errors="replace") as fh:
+                libraries += [p.replace("\\\\", "\\") for p in re.findall(r'"path"\s+"([^"]+)"', fh.read())]
+        except OSError:
+            pass
+    for lib in libraries:
+        try:
+            with open(os.path.join(lib, "steamapps", f"appmanifest_{STEAM_APP}.acf"), encoding="utf8", errors="replace") as fh:
+                found = re.search(r'"installdir"\s+"([^"]+)"', fh.read())
+        except OSError:
+            continue
+        if found:
+            folder = os.path.join(lib, "steamapps", "common", found.group(1))
+            if os.path.isdir(folder):
+                return os.path.normpath(folder)
+    return None
 
 
 PAK = os.path.join(game_dir(), "TaxiLife", "Content", "Paks", "pakchunk0-WindowsNoEditor.pak")

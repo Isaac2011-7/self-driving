@@ -1,6 +1,6 @@
 # Guide for an AI assistant
 
-This program drives **Taxi Life: A City Driving Simulator** (Epic, v1.18.30464, Windows) from outside the game and turns a real **Logitech G920**. Plain Python 3.12, standard library only.
+This program drives **Taxi Life: A City Driving Simulator** (Epic v1.18.30464, or Steam, Windows) from outside the game and turns a real **Logitech G920**. Plain Python 3.12, standard library only.
 
 ## Setting it up for someone
 Do these in order and tell them, in plain words, only the step that needs them.
@@ -11,6 +11,7 @@ Do these in order and tell them, in plain words, only the step that needs them.
 5. Optional Start menu entry: `add_to_start_menu.ps1`.
 
 If something fails: `overlay.err` and `overlay.log`. A different game build means the addresses at the top of `finder.py` are wrong (`python finder.py` shows what it finds).
+Steam: `scenery.game_dir()` finds the game in a Steam library, but the addresses in `finder.py` were only checked on the Epic copy. On Steam, run `python finder.py` first and say plainly if it finds no car.
 To start fresh: `python start_over.py` (ask them first).
 
 ## Changing the code
